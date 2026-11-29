@@ -7,7 +7,7 @@ var SITE = {
   // EDIT: your business name. Used in the header/footer, page titles, share tags and the name Google shows for your site.
   name: "After Hours 3D Design",
   // EDIT: contact email (used in the footer, the contact page and the form error message)
-  email: "nathan@afterhours3d.co.uk",
+  email: "hello@afterhours3d.co.uk",
   // EDIT: social links
   tiktok: "https://www.tiktok.com/@afterhours.design3d",
   instagram: "https://www.instagram.com/afterhours.design3d/",

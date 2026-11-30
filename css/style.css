@@ -185,3 +185,10 @@ body:has(.work-sec) .site-footer{border-top:0}
 html:has(body[data-header=transparent]){background:#0A0A0A}
 body[data-header=transparent]{background:#0A0A0A}
 body[data-header=transparent] .site-footer{background:var(--bg)}
+
+/* ===== v18: Pricing page spacing (title to first term, and Get a quote to the footer) ===== */
+.term-cta{padding:var(--s6) var(--pad)}
+@media(max-width:900px){
+.pricing-head{padding-bottom:var(--s3)}.pricing-head h1{margin-bottom:0}
+.term-cta{padding:var(--s4) var(--pad)}}
+@media(max-width:480px){.pricing-head{padding-bottom:var(--s2)}}

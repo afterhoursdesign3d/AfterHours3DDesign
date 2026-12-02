@@ -59,13 +59,21 @@ var ITEM_FOLDERS = { design: "designs" };
 // address of a page
 function pageUrl(key) {
   if (!PAGES[key]) { console.warn("Unknown page key: " + key); return "#"; }
-  return PAGES[key].file;
+  return tidyUrl(PAGES[key].file);
+}
+// the live address for a link: services/cad-design.html becomes services/cad-design and index.html becomes ./
+// (only when SITE.cleanUrls is on and the site is live, so links still work when you open the files on your computer).
+// Links are written clean from the start, so search engines never find the .html versions, which redirect.
+function tidyUrl(u) {
+  if (!SITE.cleanUrls || isLocal()) return u;
+  var c = u.replace(/(^|\/)index\.html(?=$|[?#])/, "$1").replace(/\.html(?=$|[?#])/, "");
+  return c === "" ? "./" : c;
 }
 // address of one design ("design") or one item inside a service ("service", plus that service's key such as "cad-design").
 // Items sit inside their service's folder, e.g. services/cad-design/technical-modelling.html
 function itemUrl(type, id, service) {
   var folder = type === "design" ? ITEM_FOLDERS.design : (PAGES[service] ? PAGES[service].file.replace(/\.html$/, "") : "services");
-  return folder + "/" + encodeURIComponent(id) + ".html";
+  return tidyUrl(folder + "/" + encodeURIComponent(id) + ".html");
 }
 function isLocal() { return location.protocol === "file:" || /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname); }
 function pageTitle(key) { return PAGES[key] ? PAGES[key].title.replace(/&/g, "&amp;") : key; }

@@ -28,6 +28,8 @@ const base = SITE.url.replace(/\/$/, "");
 // ---- helpers
 const E = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const norm = i => typeof i === "string" ? { src: i, alt: "" } : i;
+// links in the page source are written without .html (the .html address redirects, and Google reports redirecting pages as not indexed)
+const href = f => SITE.cleanUrls ? (f === "index.html" ? "./" : f.replace(/\.html$/, "")) : f;
 const abs = p => /^https?:/.test(p) ? p : base + "/" + p.replace(/^\//, "");
 const cleanFile = f => SITE.cleanUrls ? f.replace(/\.html$/, "") : f;
 // where an item page lives (no .html): designs/<id>, or inside its service's folder, e.g. services/cad-design/<id>
@@ -81,7 +83,7 @@ function designMain(d) {
   if (!link) warn(`design "${d.id}" has no ${ks ? "kickstarterUrl" : "buyUrl"}, so its button is left out`);
   const thumbs = im.length > 1 ? im.map((i, k) => `<button type="button" aria-label="Image ${k + 1}"${k === 0 ? ' aria-current="true"' : ""}>${img(i, d.name)}</button>`).join("") : "";
   const specs = (d.specs && d.specs.length) ? `<ul class="specs">${d.specs.map(s => `<li>${E(s)}</li>`).join("")}</ul>` : "";
-  return `<div class="container page-head"><a class="back" href="${E(PAGES.designs.file)}">${ARL}Back to ${E(PAGES.designs.title)}</a></div>
+  return `<div class="container page-head"><a class="back" href="${E(href(PAGES.designs.file))}">${ARL}Back to ${E(PAGES.designs.title)}</a></div>
 <div class="container"><div class="design">
 <div><div class="ph r45 main-img" id="main-img">${im[0] ? img(im[0], d.name) : ""}</div><div class="thumbs" id="thumbs">${thumbs}</div></div>
 <div><h1>${E(d.name)}</h1><h3>${ks ? "In the works" : E(d.price)}</h3><p>${E(d.description)}</p>${specs}${link ? `<a class="btn" href="${E(link)}">${ks ? "View on Kickstarter" : "Buy now"}</a>` : ""}</div>
@@ -92,8 +94,8 @@ function designMain(d) {
 // ---- service item pages
 function serviceMain(w) {
   const sp = PAGES[w.service], im = (w.images || []).map(norm), main = im[0], gal = im.slice(1);
-  return `<section class="container svc-hero"><div class="svc-text"><a class="back" href="${E(sp.file)}">${ARL}Back to ${E(sp.title)}</a>
-<div class="svc-body"><h1>${E(w.name)}</h1><p>${E(w.description)}</p><a class="btn" href="${E(PAGES.contact.file)}">Get a quote</a></div></div>
+  return `<section class="container svc-hero"><div class="svc-text"><a class="back" href="${E(href(sp.file))}">${ARL}Back to ${E(sp.title)}</a>
+<div class="svc-body"><h1>${E(w.name)}</h1><p>${E(w.description)}</p><a class="btn" href="${E(href(PAGES.contact.file))}">Get a quote</a></div></div>
 <div class="ph r45">${main ? img(main, w.name) : ""}</div></section>` +
     (gal.length ? `\n<section class="container gallery-sec${w.galleryText ? "" : " no-text"}">${w.galleryText ? `<p>${E(w.galleryText)}</p>` : ""}<div class="gallery">${gal.map(g => `<div class="ph r43">${img(g, w.name)}</div>`).join("")}</div></section>` : "");
 }

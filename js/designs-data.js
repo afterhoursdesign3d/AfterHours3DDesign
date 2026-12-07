@@ -31,8 +31,8 @@ id: "scaffolder-table", // unique, lowercase, no spaces (used in the page URL)
 name: "Scaffolder Table",
 status: "kickstarter", // "available" or "kickstarter"
 price: "£000", // shown for available designs
-shortDescription: "Industrial styled, sturdy table made from reclaimed scaffolding.",
-description: "Industrial styled, sturdy table made from reclaimed scaffolding to give your home a rugged edge.",
+shortDescription: "Industrial styled, sturdy table made from reclaimed scaffolding and original fittings.",
+description: "Industrial styled, sturdy table made from reclaimed scaffolding and original fittings to give your home a rugged edge.",
 specs: [], // optional, can be []
 images: [ // each image needs a src and alt text (describe the image)
 { src: "assets/images/designs/example-table/1.svg", alt: "Example Table, standard product image" }, // FIRST = grid card image

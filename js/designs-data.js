@@ -27,8 +27,8 @@ buyUrl: "https://example.com/buy", // used for available designs
 kickstarterUrl: "" // used for kickstarter designs
 },
 {
-id: "example-table", // unique, lowercase, no spaces (used in the page URL)
-name: "Example Table",
+id: "scaffolder-table", // unique, lowercase, no spaces (used in the page URL)
+name: "Scaffolder Table",
 status: "kickstarter", // "available" or "kickstarter"
 price: "£000", // shown for available designs
 shortDescription: "One line shown on the grid card.",
@@ -45,7 +45,7 @@ kickstarterUrl: "" // used for kickstarter designs
 {
 id: "example-lamp", // unique, lowercase, no spaces (used in the page URL)
 name: "Example Lamp",
-status: "kickstarter", // "available" or "kickstarter"
+status: "", // "available" or "kickstarter"
 price: "", // shown for available designs
 shortDescription: "One line shown on the grid card.",
 description: "Longer text shown on the design page.",
@@ -61,7 +61,7 @@ kickstarterUrl: "https://www.kickstarter.com/" // used for kickstarter designs
 {
 id: "example-shelf", // unique, lowercase, no spaces (used in the page URL)
 name: "Example Shelf",
-status: "kickstarter", // "available" or "kickstarter"
+status: "", // "available" or "kickstarter"
 price: "", // shown for available designs
 shortDescription: "One line shown on the grid card.",
 description: "Longer text shown on the design page.",

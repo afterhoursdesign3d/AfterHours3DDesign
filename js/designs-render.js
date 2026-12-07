@@ -8,7 +8,7 @@ var norm=function(i){return typeof i==='string'?{src:i,alt:''}:i;};
 var ph=function(src,alt,cls){return '<img src="'+esc(src)+'" alt="'+esc(alt)+'" class="'+(cls||'')+'" onerror="this.remove()">';};
 var ARR='<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h13M9 2.5 14.5 8 9 13.5"/></svg>';
 var groups=[['available','Available now','Designs available for purchase and pre-order.'],
-            ['kickstarter','In the works','Kickstarter projects: designs requiring funding to launch.']];
+            ['kickstarter','In the works','Projects and designs requiring funding on Kickstarter to launch.']];
 var html='';
 groups.forEach(function(g){
  var items=DESIGNS.filter(function(d){return d.status===g[0];});

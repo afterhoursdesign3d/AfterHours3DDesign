@@ -150,7 +150,9 @@ hand.forEach(f => {
     if (!/yourdomain/.test(SITE.email)) ld.email = SITE.email;
     // WebSite data tells Google the name to show above your address in search results (SITE.name in js/layout.js)
     const site = { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: base + "/" };
-    block = block.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '<script type="application/ld+json">' + JSON.stringify([ld, site]) + "</script>");
+    if (SITE.alternateName) site.alternateName = SITE.alternateName;   // optional shorter name, e.g. "After Hours"
+    // two separate blocks: the WebSite one on its own is the exact shape Google's site-name guide shows
+    block = block.replace(/(?:<script type="application\/ld\+json">[\s\S]*?<\/script>\s*)+/, '<script type="application/ld+json">' + JSON.stringify(site) + '</script>\n<script type="application/ld+json">' + JSON.stringify(ld) + "</script>\n");
   }
   const out = s.slice(0, start) + block + s.slice(end);
   if (out !== s) write(f, out);

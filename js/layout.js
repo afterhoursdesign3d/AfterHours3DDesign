@@ -21,6 +21,8 @@ var SITE = {
   cleanUrls: true,
   // EDIT: Cloudflare Web Analytics token (cookieless, so no cookie banner is needed). Leave "" to turn analytics off.
   analyticsToken: "673107ce73df44b6b84a8cb74bf83a83",
+  // EDIT (optional): a shorter name Google may also use, e.g. "After Hours". Leave "" for none.
+  alternateName: "",
   // EDIT: footer description
   footerText: "Independent design studio also offering Product Design, CAD and 3D Visualisation services."
 };
